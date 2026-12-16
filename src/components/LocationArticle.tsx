@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FaqList } from "@/components/FaqList";
+import { OfferCard, PflugervilleHeatingCta } from "@/components/LocalUpgrades";
 import { PageHero } from "@/components/PageHero";
 import { nearbyCities } from "@/content/cities";
 import { regions, site } from "@/content/site";
@@ -9,6 +10,13 @@ import type { City, Service } from "@/content/types";
 import { fill, issuesFor, locationFaqs } from "@/lib/content";
 import { servicePhoto } from "@/lib/media";
 import { cityPath, locationPath, servicePath } from "@/lib/paths";
+import {
+  offers,
+  pflugervilleBackupHeatFaq,
+  pflugervilleFaqs,
+  pflugervilleReplacementCost,
+  pflugervilleText,
+} from "@/content/local-upgrades";
 
 export function LocationArticle({ city, service }: { city: City; service: Service }) {
   const region = regions[city.region];
@@ -17,13 +25,18 @@ export function LocationArticle({ city, service }: { city: City; service: Servic
   const related = relatedServices(service).filter((item) => item.locationPage);
   const others = locationServices().filter((item) => item.slug !== service.slug);
   const photo = servicePhoto(service.slug);
+  const pflugervilleHeating =
+    city.slug === "pflugerville" &&
+    (service.slug === "heat-pumps" || service.slug === "furnace-replacement");
+  const cost = pflugervilleHeating ? pflugervilleReplacementCost[service.slug] : undefined;
+  const description = pflugervilleText(city.slug, `${service.description} ${city.signature}`);
 
   return (
     <>
       <PageHero
         eyebrow={`${city.name}, TX · ${region.name}`}
         title={`${service.name} in ${city.name}`}
-        description={`${service.description} ${city.signature}`}
+        description={description}
         crumbs={[
           { label: "Home", href: "/" },
           { label: "Service areas", href: "/service-areas" },
@@ -85,11 +98,34 @@ export function LocationArticle({ city, service }: { city: City; service: Servic
               ))}
             </ol>
 
+            {cost ? (
+              <section>
+                <h2 className="mt-14 font-serif text-3xl">Replacement cost and options</h2>
+                <p className="mt-4 max-w-3xl text-lg leading-relaxed text-mute">{cost.intro}</p>
+                <h3 className="mt-6 font-semibold">What affects the price</h3>
+                <ul className="mt-3 list-disc space-y-2 pl-6 leading-relaxed text-mute">
+                  {cost.factors.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <h3 className="mt-6 font-semibold">Your options</h3>
+                <ul className="mt-3 list-disc space-y-2 pl-6 leading-relaxed text-mute">
+                  {cost.options.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <div className="mt-8 max-w-md">
+                  <OfferCard {...offers.replacement} />
+                </div>
+                <PflugervilleHeatingCta className="mt-8" />
+              </section>
+            ) : null}
+
             <h2 className="mt-14 font-serif text-3xl">
               {service.shortName} questions in {city.name}
             </h2>
             <div className="mt-6">
-              <FaqList items={faqs} />
+              <FaqList items={pflugervilleFaqs(city.slug, pflugervilleHeating ? [...faqs, pflugervilleBackupHeatFaq] : faqs)} />
             </div>
           </div>
           <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
