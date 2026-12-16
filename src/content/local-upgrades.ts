@@ -104,8 +104,6 @@ export const pflugervilleHeatingTeasers = [
   },
 ] as const;
 
-export const pflugervilleHeatPumpIntro =
-  "Heat pump repair, maintenance, and installation in Pflugerville and Greater Austin, including backup heat.";
 
 type CostCopy = {
   intro: string;
@@ -155,3 +153,27 @@ export const pflugervilleBackupHeatFaq: Faq = {
   q: "What happens to heat in an all-electric Pflugerville home if the heat pump goes down?",
   a: "Most all-electric homes have electric backup heat strips in the air handler. If the heat pump stops working, or cannot keep up in a hard freeze, the strips can usually keep the house warm. They use a lot more electricity, so a winter bill can jump if they run all the time. If the strips are not working either, the house has no heat. Call us, and we will check the heat pump, the backup strips, and the thermostat settings that decide when the strips turn on.",
 };
+
+/**
+ * Pflugerville-only wording. Shared service copy names both metros
+ * ("Dallas–Fort Worth and Greater Austin"); on Pflugerville pages it should
+ * name Pflugerville and Greater Austin only. Other cities are returned unchanged.
+ */
+export function pflugervilleText(citySlug: string, text: string) {
+  if (citySlug !== "pflugerville") return text;
+  return text
+    .replace(/Dallas(?:–|-|—| )Fort Worth and Greater Austin/g, "Pflugerville and Greater Austin")
+    .replace(
+      /Many Dallas(?:–|-|—| )Fort Worth homes already have gas/g,
+      "Many homes in other parts of Texas already have gas",
+    );
+}
+
+export function pflugervilleFaqs<T extends Faq>(citySlug: string, faqs: T[]): T[] {
+  if (citySlug !== "pflugerville") return faqs;
+  return faqs.map((faq) => ({
+    ...faq,
+    q: pflugervilleText(citySlug, faq.q),
+    a: pflugervilleText(citySlug, faq.a),
+  }));
+}

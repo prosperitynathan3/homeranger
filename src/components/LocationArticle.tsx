@@ -13,8 +13,9 @@ import { cityPath, locationPath, servicePath } from "@/lib/paths";
 import {
   offers,
   pflugervilleBackupHeatFaq,
-  pflugervilleHeatPumpIntro,
+  pflugervilleFaqs,
   pflugervilleReplacementCost,
+  pflugervilleText,
 } from "@/content/local-upgrades";
 
 export function LocationArticle({ city, service }: { city: City; service: Service }) {
@@ -28,10 +29,7 @@ export function LocationArticle({ city, service }: { city: City; service: Servic
     city.slug === "pflugerville" &&
     (service.slug === "heat-pumps" || service.slug === "furnace-replacement");
   const cost = pflugervilleHeating ? pflugervilleReplacementCost[service.slug] : undefined;
-  const description =
-    city.slug === "pflugerville" && service.slug === "heat-pumps"
-      ? pflugervilleHeatPumpIntro
-      : `${service.description} ${city.signature}`;
+  const description = pflugervilleText(city.slug, `${service.description} ${city.signature}`);
 
   return (
     <>
@@ -127,7 +125,7 @@ export function LocationArticle({ city, service }: { city: City; service: Servic
               {service.shortName} questions in {city.name}
             </h2>
             <div className="mt-6">
-              <FaqList items={pflugervilleHeating ? [...faqs, pflugervilleBackupHeatFaq] : faqs} />
+              <FaqList items={pflugervilleFaqs(city.slug, pflugervilleHeating ? [...faqs, pflugervilleBackupHeatFaq] : faqs)} />
             </div>
           </div>
           <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
