@@ -1,10 +1,12 @@
 import { notFound } from "next/navigation";
 import { CtaBand } from "@/components/CtaBand";
+import { PflugervilleHeatingCtaBand } from "@/components/LocalUpgrades";
 import { JsonLd } from "@/components/JsonLd";
 import { LocationArticle } from "@/components/LocationArticle";
 import { cities, getCity } from "@/content/cities";
 import { getService, locationServices } from "@/content/services";
 import { site } from "@/content/site";
+import { pflugervilleBackupHeatFaq, pflugervilleHeatPumpIntro } from "@/content/local-upgrades";
 import { locationFaqs } from "@/lib/content";
 import { locationPath } from "@/lib/paths";
 import { faqSchema, pageMeta } from "@/lib/seo";
@@ -39,7 +41,12 @@ export default async function LocationPage({ params }: Props) {
   const city = getCity(citySlug);
   const service = getService(serviceSlug);
   if (!city || !service?.locationPage) notFound();
-  const faqs = locationFaqs(city, service);
+  const pflugervilleHeating =
+    city.slug === "pflugerville" &&
+    (service.slug === "heat-pumps" || service.slug === "furnace-replacement");
+  const faqs = pflugervilleHeating
+    ? [...locationFaqs(city, service), pflugervilleBackupHeatFaq]
+    : locationFaqs(city, service);
   const path = locationPath(city.slug, service.slug);
 
   return (
@@ -51,7 +58,10 @@ export default async function LocationPage({ params }: Props) {
           "@type": "Service",
           name: `${service.name} in ${city.name}, Texas`,
           serviceType: service.name,
-          description: service.description,
+          description:
+            city.slug === "pflugerville" && service.slug === "heat-pumps"
+              ? pflugervilleHeatPumpIntro
+              : service.description,
           areaServed: {
             "@type": "City",
             name: city.name,
@@ -66,7 +76,11 @@ export default async function LocationPage({ params }: Props) {
         }}
       />
       <LocationArticle city={city} service={service} />
-      <CtaBand title={`${service.shortName} in ${city.name}`} body={city.responseNote} />
+      {pflugervilleHeating ? (
+        <PflugervilleHeatingCtaBand />
+      ) : (
+        <CtaBand title={`${service.shortName} in ${city.name}`} body={city.responseNote} />
+      )}
     </>
   );
 }
