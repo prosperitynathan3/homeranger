@@ -11,7 +11,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata: Metadata = pageMeta({
   title: "About Home Ranger Services",
   description:
-    "Home Ranger Services is a heating and cooling company for Dallas–Fort Worth and Greater Austin. Diagnosis first, written prices, and work that matches the house.",
+    "Home Ranger Services is a heating and cooling company for Dallas–Fort Worth and Greater Austin, built on quality work, reliable service, and customers for life.",
   path: "/about",
 });
 
@@ -84,7 +84,7 @@ export default function AboutPage() {
           <h1 className="display mt-3 text-4xl text-navy md:text-6xl">Who we are</h1>
           <p className="mt-4 text-xl font-semibold text-copper"><BrandTagline /></p>
           <p className="mt-5 text-lg leading-relaxed text-mute">
-            Home Ranger Services works in Dallas–Fort Worth and Greater Austin. The standard is the same in both: show up when we said we would, explain the problem in plain language, and recommend only the work the house needs.
+            Home Ranger Services serves homes and small businesses in Dallas–Fort Worth and Greater Austin. We hold one standard in both markets: do quality work, show up when we said we would, keep our word, and earn every customer for life.
           </p>
         </div>
       </section>
@@ -104,13 +104,13 @@ export default function AboutPage() {
           </div>
           <div className="space-y-5 text-lg leading-relaxed text-mute">
             <p>
-              Dallas–Fort Worth and Greater Austin are not one climate and not one kind of house. North Texas still relies on a lot of gas furnaces. A large share of newer Austin-area homes are heat pumps. Attic ducts show up in both. The recommendation has to follow the equipment that is actually installed.
+              <strong className="font-semibold text-navy">Quality starts with the house in front of us.</strong> Dallas–Fort Worth and Greater Austin are not one climate and not one kind of house. North Texas still relies on a lot of gas furnaces. A large share of newer Austin-area homes are heat pumps. Attic ducts show up in both. We take pride in our workmanship, and the recommendation follows the equipment that is actually installed.
             </p>
             <p>
-              We repair systems. Replacement is what we recommend when a repair is unsafe or a poor way to spend the money, and you see both prices when that is a real choice. A visit starts with what the system is doing, not with a replacement script.
+              <strong className="font-semibold text-navy">Integrity means doing what is right, even when no one is watching.</strong> We repair systems. Replacement is what we recommend when a repair is unsafe or a poor way to spend the money, and you see both prices when that is a real choice. We would rather earn a customer for life than a bigger ticket today.
             </p>
             <p>
-              Choosing a contractor should not require translating a sales pitch. If you are comparing quotes, or you want a second look at a system someone else recommended, we will tell you what we can see and what we cannot.
+              <strong className="font-semibold text-navy">Trust is earned through transparency.</strong> Choosing a contractor should not require translating a sales pitch. If you are comparing quotes, or you want a second look at a system someone else recommended, we will tell you what we can see and what we cannot.
             </p>
           </div>
         </div>
@@ -120,20 +120,24 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-5 py-14 lg:grid-cols-2 lg:py-20">
           <div className="space-y-5 text-lg leading-relaxed text-mute lg:order-1">
             <p>
-              You should not have to reconstruct a visit from memory. Findings, model numbers, and the price you approved go on the paperwork before any work starts.
+              <strong className="font-semibold text-navy">Reliability means we show up and follow through.</strong> If the arrival window changes, you hear it from us. Findings, model numbers, and the price you approved go on the paperwork before any work starts, so you never have to reconstruct a visit from memory.
             </p>
             <p>
-              Ask for the Texas Air Conditioning and Refrigeration Contractor license and the insurance certificate before work starts.
+              <strong className="font-semibold text-navy">Respect for your home is part of the job.</strong> Shoe covers, a clear path to the equipment, and a clean work area when we leave.
+            </p>
+            <p>
+              <strong className="font-semibold text-navy">We own our results.</strong> Ask for the Texas Air Conditioning and Refrigeration Contractor license and the insurance certificate before work starts.
               {site.license
                 ? ` Our license number is ${site.license}.`
                 : " When a license number is posted on this site, that is the number to verify."}{" "}
               Service agreements, diagnostic fees, and any financing terms are the ones written on your paperwork for that job. This website explains how we work. It is not a substitute for that paperwork.
             </p>
             <p>
+              <strong className="font-semibold text-navy">One team, held to one standard.</strong> We hire technicians and installers in Dallas–Fort Worth and Greater Austin who take pride in their work, support one another, and can talk to a homeowner without a script. See{" "}
               <Link href="/careers" className="font-semibold text-navy underline">
                 Careers
-              </Link>{" "}
-              are open to technicians and installers who want Dallas–Fort Worth or Greater Austin and can talk to a homeowner without a script.
+              </Link>
+              .
             </p>
           </div>
           <div className="relative min-h-80 overflow-hidden lg:order-2 lg:min-h-[460px]">
