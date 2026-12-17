@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "@/components/Logo";
+import { BrandTagline } from "@/components/BrandTagline";
 import { site } from "@/content/site";
 import { companyLinks } from "@/lib/navigation";
 import { servicePath } from "@/lib/paths";
@@ -178,7 +179,7 @@ export function FooterBig({
         <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
           <div className="max-w-sm">
             <Logo tone="light" />
-            <p className="mt-6 font-display text-xl text-primary-foreground">{site.tagline}</p>
+            <p className="mt-6 font-display text-xl text-primary-foreground"><BrandTagline /></p>
             <p className="mt-3 text-sm leading-relaxed text-primary-foreground/75">{tagline}</p>
             <p className="mt-4 text-sm text-primary-foreground/75">{license}</p>
           </div>

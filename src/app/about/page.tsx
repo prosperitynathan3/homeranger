@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { BrandTagline } from "@/components/BrandTagline";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBand } from "@/components/CtaBand";
 import { WorkVideo } from "@/components/WorkVideo";
@@ -81,7 +82,7 @@ export default function AboutPage() {
           />
           <p className="kicker mt-8 text-copper">About Home Ranger Services</p>
           <h1 className="display mt-3 text-4xl text-navy md:text-6xl">Who we are</h1>
-          <p className="mt-4 text-xl font-semibold text-copper">{site.tagline}</p>
+          <p className="mt-4 text-xl font-semibold text-copper"><BrandTagline /></p>
           <p className="mt-5 text-lg leading-relaxed text-mute">
             Home Ranger Services works in Dallas–Fort Worth and Greater Austin. The standard is the same in both: show up when we said we would, explain the problem in plain language, and recommend only the work the house needs.
           </p>
