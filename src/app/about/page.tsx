@@ -14,30 +14,57 @@ export const metadata: Metadata = pageMeta({
   path: "/about",
 });
 
+const statements = [
+  {
+    label: "Our mission",
+    body: "At Home Ranger Services, we measure success by the quality of our work, the reliability of our service, and the satisfaction of every customer we serve.",
+  },
+  {
+    label: "Our vision",
+    body: "To raise the standard of home service in every market we serve by delivering exceptional work, honoring our word, and building lasting trust that turns every customer relationship into a customer for life.",
+  },
+];
+
 const values = [
   {
-    title: "Respect first",
-    body: "Shoe covers, a clear path to the equipment, and a clean work area are part of the job. The house is not something we leave behind.",
+    title: "Integrity",
+    body: "We do what is right, keep our word, and operate with honesty in every situation, even when people are not watching.",
   },
   {
-    title: "No pressure",
-    body: "We explain the options and the price in writing. You decide. Replacement is a recommendation only when a repair is unsafe or a poor way to spend the money.",
+    title: "Customer Satisfaction",
+    body: "We put the customer experience first and work to earn customers for life.",
   },
   {
-    title: "Show up ready",
-    body: "The visit is scheduled against the other jobs in that metro. If the window changes, you hear it from us.",
+    title: "Quality",
+    body: "We take pride in our workmanship and never accept cutting corners as the standard.",
   },
   {
-    title: "Real accountability",
-    body: "If the explanation or the bill does not match what you approved, say so. We would rather correct the job than collect a softer sentence.",
+    title: "Reliability",
+    body: "We show up, follow through, and deliver on what we promise.",
   },
   {
-    title: "Honest workmanship",
-    body: "We test the system that is actually failing. We do not replace parts on a healthy one, and we do not add refrigerant without saying why the charge was low.",
+    title: "Personal Accountability",
+    body: "We own our actions, our results, and our responsibility to solve problems.",
   },
   {
-    title: "The house over the sale",
-    body: "A maintenance visit is a written list of findings, not an opening pitch. A failed part is quoted as a repair when the rest of the system is sound.",
+    title: "Teamwork",
+    body: "We communicate, support one another, and succeed together as one team.",
+  },
+  {
+    title: "Trustworthiness",
+    body: "We earn trust through consistency, transparency, professionalism, and dependable service.",
+  },
+  {
+    title: "Respect",
+    body: "We treat our customers, teammates, homes, and communities with dignity and care.",
+  },
+  {
+    title: "Good Citizenship",
+    body: "We strive to positively impact the communities we serve and represent Home Ranger with pride.",
+  },
+  {
+    title: "Be the Difference",
+    body: "We lead by example, challenge ourselves to improve, and leave every customer, team, and community better than we found it.",
   },
 ];
 
@@ -54,6 +81,7 @@ export default function AboutPage() {
           />
           <p className="kicker mt-8 text-copper">About Home Ranger Services</p>
           <h1 className="display mt-3 text-4xl text-navy md:text-6xl">Who we are</h1>
+          <p className="mt-4 text-xl font-semibold text-copper">{site.tagline}</p>
           <p className="mt-5 text-lg leading-relaxed text-mute">
             Home Ranger Services works in Dallas–Fort Worth and Greater Austin. The standard is the same in both: show up when we said we would, explain the problem in plain language, and recommend only the work the house needs.
           </p>
@@ -119,18 +147,34 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="border-b border-line bg-white">
+        <div className="mx-auto grid max-w-[1200px] gap-10 px-5 py-14 md:grid-cols-2 lg:gap-16 lg:py-20">
+          {statements.map((statement) => (
+            <div key={statement.label} className="border-l-4 border-copper pl-6">
+              <p className="kicker text-copper">{statement.label}</p>
+              <p className="mt-4 text-xl leading-relaxed text-navy md:text-2xl">{statement.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <section className="bg-white">
         <div className="mx-auto max-w-[1200px] px-5 py-14 lg:py-20">
           <p className="kicker text-copper">Our values</p>
           <h2 className="display mt-3 max-w-3xl text-4xl text-navy md:text-5xl">The values that drive the visit</h2>
-          <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {values.map((value) => (
-              <li key={value.title}>
-                <h3 className="text-xl font-bold text-navy">{value.title}</h3>
-                <p className="mt-2 leading-relaxed text-mute">{value.body}</p>
+          <ol className="mt-10 grid gap-x-12 gap-y-8 sm:grid-cols-2">
+            {values.map((value, index) => (
+              <li key={value.title} className="flex gap-4">
+                <span className="display w-8 shrink-0 text-2xl text-copper" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3 className="text-xl font-bold text-navy">{value.title}</h3>
+                  <p className="mt-2 leading-relaxed text-mute">{value.body}</p>
+                </div>
               </li>
             ))}
-          </ul>
+          </ol>
         </div>
       </section>
 

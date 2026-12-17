@@ -56,6 +56,7 @@ export function businessSchema() {
     url: site.url,
     email: site.email,
     description: site.description,
+    slogan: site.tagline,
     image: `${site.url}/opengraph-image`,
     areaServed: [
       { "@type": "AdministrativeArea", name: "Dallas-Fort Worth" },
